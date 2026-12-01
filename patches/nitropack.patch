@@ -1,0 +1,8 @@
+diff --git a/dist/runtime/internal/route-rules.mjs b/dist/runtime/internal/route-rules.mjs
+--- a/dist/runtime/internal/route-rules.mjs
++++ b/dist/runtime/internal/route-rules.mjs
+@@ -63 +63 @@ export function createRouteRulesHandler(ctx) {
+-      return sendRedirect(event, target, routeRules.redirect.statusCode);
++      return sendRedirect(event, target.replace(/[^\x00-\x7F]/gu, encodeURIComponent), routeRules.redirect.statusCode);
+     }
+     if (routeRules.proxy) {

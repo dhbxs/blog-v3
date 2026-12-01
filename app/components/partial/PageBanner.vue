@@ -20,7 +20,7 @@ defineProps<{
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .page-banner {
   background-position: 50%;
   background-size: cover;
@@ -41,7 +41,7 @@ defineProps<{
     justify-content: space-between;
     padding: 1rem;
     position: absolute;
-    text-shadow: 0 4px 5px rgba(#000, .5);
+    text-shadow: 0 4px 5px rgb(0 0 0 / 50%);
 
     p {
       opacity: .9;

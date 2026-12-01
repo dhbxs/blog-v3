@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import ImageComponent from '#build/mdc-image-component.mjs'
 import { joinURL, withLeadingSlash, withTrailingSlash } from 'ufo'
+import ImageComponent from '#build/mdc-image-component.mjs'
 
 export interface UtilImgProps {
 	src: string
@@ -32,7 +32,11 @@ const src = computed(() => {
 <component
 	:is="ImageComponent"
 	:src :alt :width :height :densities
-	:style="{ filter }"
+	:style="{
+		filter,
+		maxWidth: width && height ? `min(100%, ${ensurePx(width)})` : undefined,
+		maxHeight: ensurePx(height),
+	}"
 	:referrerpolicy="mirror ? 'no-referrer' : undefined"
 />
 </template>

@@ -5,7 +5,9 @@ import { pathToFileURL } from 'node:url'
 import { name as ciName, CLOUDFLARE_PAGES, GITHUB_ACTIONS, NETLIFY } from 'ci-info'
 import { mapValues } from 'es-toolkit/object'
 import { pascalCase } from 'es-toolkit/string'
+import { Features } from 'lightningcss'
 import { Temporal } from 'temporal-polyfill'
+import solarIcons from './app/assets/icons/solar.json'
 import blogConfig from './blog.config'
 import packageJson from './package.json'
 import redirectList from './redirects.json'
@@ -28,15 +30,16 @@ export default defineNuxtConfig({
 			link: [
 				{ rel: 'icon', href: blogConfig.favicon },
 				{ rel: 'alternate', type: 'application/atom+xml', href: '/atom.xml' },
-				// { rel: 'preconnect', href: blogConfig.twikoo.preload },
-				{ rel: 'stylesheet', href: 'https://lib.baomitu.com/KaTeX/0.16.9/katex.min.css', media: 'print', onload: 'this.media="all"' },
-				// "InterVariable", "Inter", "InterDisplay"
-				// { rel: 'stylesheet', href: 'https://rsms.me/inter/inter.css', media: 'print', onload: 'this.media="all"' },
-				// "JetBrains Mono", 思源黑体 "Noto Sans SC", 思源宋体 "Noto Serif SC"
-				// { rel: 'preconnect', href: 'https://fonts.gstatic.cn', crossorigin: '' },
-				// { rel: 'stylesheet', href: 'https://fonts.googleapis.cn/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Sans+SC:wght@100..900&family=Noto+Serif+SC:wght@200..900&display=swap', media: 'print', onload: 'this.media="all"' },
+				{ rel: 'preconnect', href: blogConfig.twikoo.preload },
+				{ rel: 'stylesheet', href: 'https://s4.zstatic.net/npm/katex@0.16.47/dist/katex.min.css' },
+				// "InterVariable", "Inter"
+				{ rel: 'stylesheet', href: 'https://s4.zstatic.net/npm/inter-ui@4.1.1/inter-variable.css' },
+				{ rel: 'stylesheet', href: 'https://s4.zstatic.net/npm/inter-ui@4.1.1/inter.css' },
+				// "JetBrains Mono", 思源宋体 "Noto Serif SC"
+				{ rel: 'preconnect', href: 'https://fonts.gstatic.cn', crossorigin: '' },
+				{ rel: 'stylesheet', href: 'https://fonts.googleapis.cn/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Serif+SC:wght@200..900&display=swap' },
 				// 抖音美好体 "DOUYINSANSBOLD-GB"
-				{ rel: 'stylesheet', href: 'https://fonts.bytedance.com/dfd/api/v1/css?family=DOUYINSANSBOLD-GB&display=swap', media: 'print', onload: 'this.media="all"' },
+				{ rel: 'stylesheet', href: 'https://fonts.bytedance.com/dfd/api/v1/css?family=DOUYINSANSBOLD-GB&display=swap' },
 			],
 			templateParams: {
 				separator: '|',
@@ -57,22 +60,18 @@ export default defineNuxtConfig({
 	],
 
 	css: [
-		'@/assets/css/animation.scss',
-		'@/assets/css/article.scss',
-		'@/assets/css/color.scss',
-		'@/assets/css/font.scss',
-		'@/assets/css/main.scss',
-		'@/assets/css/reusable.scss',
+		'@/assets/css/animation.css',
+		'@/assets/css/article.css',
+		'@/assets/css/color.css',
+		'@/assets/css/font.css',
+		'@/assets/css/main.css',
+		'@/assets/css/reusable.css',
 	],
 
 	// @keep-sorted
 	experimental: {
 		extractAsyncDataHandlers: true,
 		typescriptPlugin: true,
-	},
-
-	features: {
-		inlineStyles: false,
 	},
 
 	nitro: {
@@ -88,7 +87,8 @@ export default defineNuxtConfig({
 		...mapValues(redirectList, to => ({ redirect: { to, statusCode: 308 as const } })),
 		'/api/stats': { prerender: true, headers: { 'Content-Type': 'application/json' } },
 		'/atom.xml': { prerender: true, headers: { 'Content-Type': 'application/xml' } },
-		'/zhilu.opml': { prerender: true, headers: { 'Content-Type': 'application/xml' } },
+		'/favicon.ico': { redirect: { to: blogConfig.favicon } },
+		'/subscriptions.opml': { prerender: true, headers: { 'Content-Type': 'application/xml' } },
 	},
 
 	runtimeConfig: {
@@ -118,10 +118,9 @@ export default defineNuxtConfig({
 
 	vite: {
 		css: {
-			preprocessorOptions: {
-				scss: {
-					additionalData: '@use "@/assets/css/_variable.scss" as *;',
-				},
+			transformer: 'lightningcss',
+			lightningcss: {
+				include: Features.Nesting,
 			},
 		},
 		define: {
@@ -132,7 +131,7 @@ export default defineNuxtConfig({
 		},
 		optimizeDeps: {
 			// @keep-sorted
-			include: ['@shikijs/colorized-brackets', '@shikijs/transformers', '@unhead/schema-org/vue', '@vue/devtools-core', '@vue/devtools-kit', 'artalk', 'embla-carousel-autoplay', 'embla-carousel-vue', 'embla-carousel-wheel-gestures', 'es-toolkit/array', 'es-toolkit/math', 'es-toolkit/object', 'es-toolkit/promise', 'es-toolkit/string', 'minisearch', 'parse-domain', 'plain-shiki', 'shiki/themes/catppuccin-latte.mjs', 'shiki/themes/one-dark-pro.mjs', 'temporal-polyfill', 'vue-tippy'],
+			include: ['@shikijs/colorized-brackets', '@shikijs/transformers', '@unhead/schema-org/vue', '@vue/devtools-core', '@vue/devtools-kit', 'embla-carousel-autoplay', 'embla-carousel-vue', 'embla-carousel-wheel-gestures', 'es-toolkit/array', 'es-toolkit/function', 'es-toolkit/math', 'es-toolkit/object', 'es-toolkit/promise', 'es-toolkit/string', 'minisearch', 'parse-domain', 'plain-shiki', 'shiki/themes/catppuccin-latte.mjs', 'shiki/themes/one-dark-pro.mjs', 'temporal-polyfill', 'vue-tippy'],
 		},
 		server: {
 			allowedHosts: true,
@@ -140,7 +139,21 @@ export default defineNuxtConfig({
 	},
 
 	// @keep-sorted
-	modules: ['@bikariya/image-viewer', '@bikariya/modals', '@bikariya/shiki', '@nuxt/a11y', '@nuxt/content', '@nuxt/fonts', '@nuxt/hints', '@nuxt/icon', '@nuxt/image', '@nuxtjs/color-mode', '@nuxtjs/seo', '@pinia/nuxt', '@vueuse/nuxt', 'nuxt-llms', 'unplugin-yaml/nuxt'],
+	modules: [
+		'@bikariya/image-viewer',
+		'@bikariya/modals',
+		'@bikariya/shiki',
+		'@nuxt/content',
+		'@nuxt/hints',
+		'@nuxt/icon',
+		'@nuxt/image',
+		'@nuxtjs/color-mode',
+		'@nuxtjs/seo',
+		'@pinia/nuxt',
+		'@vueuse/nuxt',
+		'nuxt-llms',
+		'unplugin-yaml/nuxt',
+	],
 
 	fonts: {
 		provider: 'bunny',
@@ -178,7 +191,14 @@ export default defineNuxtConfig({
 				},
 				// @keep-sorted
 				remarkPlugins: {
-					[pluginPath('remark-music')]: {},
+					// demo 在解析阶段展开，预览与正文共用后续转换插件。
+					[pluginPath('remark-demo')]: {},
+					[pluginPath('remark-code-component')]: {
+						options: {
+							'mermaid': { component: 'mermaid', prop: 'code' },
+							'music-abc': { component: 'music-score', prop: 'abc' },
+						},
+					},
 					'remark-math': {},
 					'remark-reading-time': {},
 				},
@@ -192,6 +212,12 @@ export default defineNuxtConfig({
 		},
 		experimental: {
 			sqliteConnector: 'native',
+		},
+	},
+
+	dxup: {
+		features: {
+			namedLayoutSlots: true,
 		},
 	},
 
@@ -227,10 +253,12 @@ ${packageJson.homepage}
 	icon: {
 		customCollections: [
 			{ prefix: 'zi', dir: './app/assets/icons' },
+			solarIcons,
 		],
 		clientBundle: {
+			includeCustomCollections: true,
 			scan: {
-				globInclude: ['**\/*.{vue,jsx,tsx,ts,md,mdc,mdx}'],
+				globInclude: ['app/**/*.{vue,jsx,tsx,ts}', 'shared/**/*.ts', 'content/**/*.{md,mdc,mdx,yml,yaml}', 'blog.config.ts'],
 			},
 		},
 	},

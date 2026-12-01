@@ -1,5 +1,6 @@
 import { fromUrl, parseDomain, ParseResultType } from 'parse-domain'
 import { isPathFile } from 'site-config-stack/urls'
+import { domainIcons, mainDomainIcons } from './icon'
 
 const domainTip: Record<string, string> = {
 	'github.io': 'GitHub Pages 域名',
@@ -24,6 +25,14 @@ export function getMainDomain(url: string, useIcann?: boolean) {
 	return `${domain}.${topLevelDomains.join('.')}`
 }
 
+export function getDomainIcon(url: string) {
+	const domain = getDomain(url)
+	const mainDomain = getMainDomain(url, true)
+	if (domain in domainIcons)
+		return domainIcons[domain]
+	return mainDomainIcons[mainDomain]
+}
+
 export function getDomainType(mainDomain: string) {
 	return domainTip[mainDomain]
 }
@@ -38,7 +47,7 @@ export function getGithubUsername(url?: string) {
 
 export function isExtLink(url?: string) {
 	return url
-		? url.includes(':') || !!isPathFile(url)
+		? url.includes(':') || url.startsWith('//') || !!isPathFile(url)
 		: false
 }
 
@@ -49,4 +58,9 @@ export function safelyDecodeUriComponent(str: string) {
 	catch {
 		return str
 	}
+}
+
+/** 静态托管添加的尾斜杠不应改变页面身份或 Content 缓存键。 */
+export function normalizeContentPath(path: string) {
+	return path.replace(/\/+$/, '') || '/'
 }

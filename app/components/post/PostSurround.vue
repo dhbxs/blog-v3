@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import type { ArticleProps } from '~/types/article'
 
-const route = useRoute()
+const contentPath = useContentPath().value
 
 const { data: surrounds } = await useAsyncData(
-	`surround:${route.path}`,
-	() => queryCollectionItemSurroundings('content', route.path, { fields: ['date', 'title', 'type'] })
+	`surround:${contentPath}`,
+	() => queryCollectionItemSurroundings('content', contentPath, { fields: ['date', 'title', 'type'] })
 		.order('date', 'ASC')
 		.where('stem', 'LIKE', `posts/%`),
 )
@@ -23,7 +23,7 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate<{
 
 <template>
 <DefineTemplate v-slot="{ post, icon, fallbackIcon, fallbackText, alignEnd }">
-	<UtilLink :to="post?.path" class="surround-link" :align-end>
+	<UtilLink :to="post?.path" class="surround-link" :data-transition-key="post?.path" :align-end>
 		<Icon :class="{ 'rtl-flip': post }" :name="post ? icon : fallbackIcon" />
 		<div class="surround-text">
 			<strong class="title" :class="getPostTypeClassName(post?.type)">
@@ -36,18 +36,18 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate<{
 
 <div v-if="prev || next" class="surround-post" dir="ltr">
 	<ReuseTemplate
-		:post="next" icon="zi:solar-rewind-back-bold-duotone"
+		:post="next" icon="solar:rewind-back-bold-duotone"
 		fallback-icon="line-md:coffee-twotone-loop" fallback-text="新故事即将发生"
 	/>
 	<ReuseTemplate
-		:post="prev" icon="zi:solar-rewind-forward-bold-duotone"
+		:post="prev" icon="solar:rewind-forward-bold-duotone"
 		fallback-icon="line-md:construction-twotone" fallback-text="已抵达博客尽头"
 		align-end
 	/>
 </div>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .surround-post {
 	contain: layout;
 	display: flex;
@@ -68,7 +68,7 @@ const [DefineTemplate, ReuseTemplate] = createReusableTemplate<{
 	}
 
 	&[align-end] {
-		// direction: rtl 会导致末尾标点居左
+		/* direction: rtl 会导致末尾标点居左 */
 		flex-direction: row-reverse;
 		margin-inline-start: auto;
 		text-align: end;

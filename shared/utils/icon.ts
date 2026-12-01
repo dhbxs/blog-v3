@@ -7,6 +7,7 @@ const archIcons = {
 	'EdgeOne': 'simple-icons:cloudnativebuild', // 不准确
 	'Express': 'simple-icons:express',
 	'Fly': 'tabler:air-balloon',
+	'Framer': 'simple-icons:framer',
 	'Ghost': 'simple-icons:ghost',
 	'GitHub Pages': 'simple-icons:github',
 	'Golang': 'simple-icons:go',
@@ -57,7 +58,7 @@ export const ciIcons: Record<string, string> = {
 
 /** 主域名图标映射 */
 // @keep-sorted
-const mainDomainIcons: Record<string, string> = {
+export const mainDomainIcons: Record<string, string> = {
 	'bilibili.com': 'ri:bilibili-fill',
 	'creativecommons.org': 'ri:creative-commons-line',
 	'feishu.cn': 'icon-park-outline:new-lark',
@@ -84,15 +85,8 @@ const mainDomainIcons: Record<string, string> = {
 // @keep-sorted
 export const domainIcons: Record<string, string> = {
 	'developer.mozilla.org': 'simple-icons:mdnwebdocs',
+	'h5.qzone.qq.com': 'simple-icons:qzone',
 	'mp.weixin.qq.com': 'ri:wechat-fill',
-}
-
-export function getDomainIcon(url: string) {
-	const domain = getDomain(url)
-	const mainDomain = getMainDomain(url, true)
-	if (domain in domainIcons)
-		return domainIcons[domain]
-	return mainDomainIcons[mainDomain]
 }
 
 /** 文件名后缀图标映射，优先级高于代码块语言图标映射 */
@@ -185,6 +179,7 @@ const ext2lang: Record<string, string> = {
 	'md': 'catppuccin:markdown',
 	'mdc': 'catppuccin:markdown',
 	'mdx': 'catppuccin:markdown',
+	'mermaid': 'catppuccin:mermaid',
 	'mmd': 'catppuccin:mermaid',
 	'powershell': 'catppuccin:powershell',
 	'ps': 'catppuccin:powershell',

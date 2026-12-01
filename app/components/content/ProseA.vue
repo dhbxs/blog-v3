@@ -20,7 +20,7 @@ const tip = computed(() => ({
 </UtilLink>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .z-link[href] {
 	margin: -0.1em -0.2em;
 	padding: 0.1em 0.2em;
@@ -35,6 +35,15 @@ const tip = computed(() => ({
 
 	.domain-icon {
 		margin-inline-end: 0.1em;
+	}
+
+	&:has(img) {
+		display: inline-block;
+		vertical-align: middle;
+
+		& :deep(img) {
+			margin: 0;
+		}
 	}
 }
 </style>

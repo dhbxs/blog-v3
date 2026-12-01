@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { escape } from 'es-toolkit/string'
+
 const props = withDefaults(defineProps<{
 	code?: string
 	language?: string
@@ -38,6 +40,27 @@ const byteSize = computed(() => formatBytes(new TextEncoder().encode(props.code)
 
 const codeblock = useTemplateRef('codeblock')
 const { copy, copied } = useCopy(codeblock)
+const shiki = useShiki()
+const rawHtml = ref(escape(props.code))
+
+function getIndent() {
+	if (meta.value.indent)
+		return meta.value.indent
+
+	if (['md', 'mdc', 'json', 'jsonc', 'toml', 'yaml', 'yml'].includes(props.language))
+		return 2
+
+	return compConf.value.indent
+}
+
+onMounted(async () => {
+	rawHtml.value = await shiki.codeToHtml(props.code.trimEnd(), {
+		language: props.language,
+		transformerOptions: [compConf.value.enableIndentGuide ? 'ignoreRenderWhitespace' : 'ignoreRenderIndentGuides'],
+		shikiOptions: { meta: { indent: getIndent() } },
+		embeddedLanguages: true,
+	})
+})
 </script>
 
 <template>
@@ -87,7 +110,7 @@ const { copy, copied } = useCopy(codeblock)
 </figure>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .z-codeblock {
 	--line-height: 1.4;
 
@@ -159,7 +182,7 @@ figcaption {
 }
 
 pre {
-	// 如果填写 0 会在 calc() 时出错
+	/* 如果填写 0 会在 calc() 时出错 */
 	--start-offset: 4em;
 
 	padding: 1rem;
@@ -221,7 +244,7 @@ pre {
 		}
 	}
 
-	// 行指示器
+	/* 行指示器 */
 	&::before {
 		content: var(--line-indicator, "") attr(line);
 		position: fixed;
@@ -242,7 +265,7 @@ pre {
 
 .toggle-btn {
 	display: block;
-	position: relative; // 移动到 pre 上方
+	position: relative; /* 移动到 pre 上方 */
 	opacity: 0.3;
 	width: 100%;
 	padding: 0.2em;

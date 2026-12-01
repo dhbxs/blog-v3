@@ -148,7 +148,7 @@ function replyTalk(event: MouseEvent): void {
 </UtilHydrateSafe>
 </template>
 
-<style lang="scss" scoped>
+<style scoped>
 .memo-list {
 	animation: float-in .2s backwards;
 	margin: 1rem;
