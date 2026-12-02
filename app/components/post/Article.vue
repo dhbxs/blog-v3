@@ -2,15 +2,26 @@
 import type { ArticleProps } from '~/types/article'
 
 // isLcp值主要用来给首页优先加载前3篇文章的图片，提升LCP性能评分
-const props = defineProps<{ useUpdated?: boolean; isLcp?: boolean } & ArticleProps>()
+const props = defineProps<{ useUpdated?: boolean, isLcp?: boolean } & ArticleProps>()
 
 const showAllDate = isTimeDiffSignificant(props.date, props.updated)
 </script>
 
 <template>
-<UtilLink class="article-card card upraise">
-	<NuxtImg v-if="image" class="article-cover" :src="image" :alt="title" :preload="isLcp"
-		:loading="isLcp ? 'eager' : 'lazy'" :fetchpriority="isLcp ? 'high' : 'auto'" />
+<UtilLink
+	class="article-card card upraise"
+	:data-transition-key="path"
+	data-transition-enter
+>
+	<NuxtImg
+		v-if="image"
+		class="article-cover"
+		:src="image"
+		:alt="title"
+		:preload="isLcp"
+		:loading="isLcp ? 'eager' : 'lazy'"
+		:fetchpriority="isLcp ? 'high' : 'auto'"
+	/>
 	<article>
 		<h2 class="article-title text-creative">
 			{{ title }}

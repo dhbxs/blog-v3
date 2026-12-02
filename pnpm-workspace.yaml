@@ -56,7 +56,7 @@ catalogs:
     '@iconify-json/simple-icons': ^1.2.98
     '@iconify-json/tabler': ^1.2.41
     '@nuxt/fonts': 0.14.0
-    '@nuxt/icon': ^2.5.1
+    '@nuxt/icon': ^2.6.4
     '@nuxt/image': ^2.1.0
     '@nuxtjs/color-mode': ^4.0.1
     embla-carousel-autoplay: ^8.6.0

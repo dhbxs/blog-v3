@@ -30,6 +30,15 @@ const { data: memosData, status: searchMemosStatus } = await useLazyAsyncData(
 	}),
 )
 
+const searchStatus = computed(() => {
+	const statuses = [searchContentStatus.value, searchLinkStatus.value, searchMemosStatus.value]
+	if (statuses.every(status => status === 'success'))
+		return 'success'
+	if (statuses.some(status => status === 'error'))
+		return 'error'
+	return 'pending'
+})
+
 const miniSearch = computed(() => {
 	const index = new MiniSearch({
 		fields: ['title', 'content'],
@@ -44,7 +53,11 @@ const miniSearch = computed(() => {
 			? term => Array.from(segmenter.segment(term), seg => seg.segment.toLowerCase())
 			: undefined,
 	})
-	index.addAll(data.value ?? [])
+	index.addAll([
+		...(contentData.value ?? []),
+		...(linkData.value ?? []),
+		...(memosData.value ?? []),
+	])
 	return index
 })
 
@@ -115,7 +128,7 @@ function openActiveItem() {
 	<div v-if="open" class="blog-search">
 		<form class="input" @submit.prevent>
 			<Icon v-show="false" name="line-md:loading-alt-loop" />
-			<Icon :name="status === 'pending' ? 'line-md:loading-alt-loop' : 'tabler:search'" />
+			<Icon :name="searchStatus === 'pending' ? 'line-md:loading-alt-loop' : 'tabler:search'" />
 
 			<!-- 方向键切换搜索结果不应只在搜索框内触发 -->
 			<input
@@ -132,7 +145,7 @@ function openActiveItem() {
 
 		<div class="search-results" :style="{ height: `${resultHeight}px` }">
 			<div ref="result-content" class="result-content">
-				<div v-if="debouncedWord && status === 'success' && !result.length" class="no-result">
+				<div v-if="debouncedWord && searchStatus === 'success' && !result.length" class="no-result">
 					无结果
 				</div>
 

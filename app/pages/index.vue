@@ -30,7 +30,7 @@ const { data: previewCount } = useAsyncData(
 <template #aside>
 	<WidgetBlogStats />
 	<WidgetBlogTech />
-	<WidgetCommGroup />
+	<WidgetBlogLog />
 </template>
 
 <BlogHeader class="hide-above-mobile" to="/" tag="h1" />
