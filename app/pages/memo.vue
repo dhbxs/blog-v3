@@ -11,9 +11,6 @@ useSeoMeta({
 	ogImage: image,
 })
 
-const layoutStore = useLayoutStore()
-layoutStore.setAside(['blog-stats', 'blog-tech', 'blog-log'])
-
 const pageSize = ref(appConfig.memo.pageSize)
 const page = useRouteQuery('page', '1', { transform: Number })
 
@@ -97,55 +94,59 @@ function replyTalk(event: MouseEvent): void {
 </script>
 
 <template>
+<template #aside>
+	<WidgetBlogStats />
+	<WidgetBlogTech />
+	<WidgetBlogLog />
+</template>
+
 <BlogHeader class="mobile-only" to="/" tag="h1" />
 <ZPageBanner :title :description :image />
-<UtilHydrateSafe>
-	<div class="memo-list">
-		<div
-			v-for="(memo, index) in listPaged" :key="memo.date" class="memo-item"
-			:style="{ '--delay': `${index * 0.1}s` }"
-		>
-			<div class="memo-meta">
-				<NuxtImg class="avatar" :src="appConfig.author.avatar" :alt="appConfig.author.name" />
-				<div class="info">
-					<div class="nick">
-						{{ appConfig.author.name }}
-						<Icon class="verified" name="i-material-symbols:verified" />
-					</div>
-					<div class="date">
-						{{ memo.date }}
-					</div>
+<div class="memo-list">
+	<div
+		v-for="(memo, index) in listPaged" :key="memo.date" class="memo-item"
+		:style="{ '--delay': `${index * 0.1}s` }"
+	>
+		<div class="memo-meta">
+			<NuxtImg class="avatar" :src="appConfig.author.avatar" :alt="appConfig.author.name" />
+			<div class="info">
+				<div class="nick">
+					{{ appConfig.author.name }}
+					<Icon class="verified" name="i-material-symbols:verified" />
 				</div>
-			</div>
-
-			<div class="memo-content">
-				<ContentRenderer :value="memo.body" />
-			</div>
-
-			<div class="memo-bottom">
-				<div class="tags">
-					<span v-for="(tag, idx) in memo.tags" :key="idx" class="tag">
-						<Icon name="ph:tag-bold" />
-						<span>{{ tag }}</span>
-					</span>
-					<UtilLink
-						v-if="memo.location" v-tip="`搜索: ${memo.location}`" class="location"
-						:to="`https://bing.com/maps?q=${encodeURIComponent(memo.location)}`"
-					>
-						<Icon name="ph:map-pin-bold" />
-						<span>{{ memo.location }}</span>
-					</UtilLink>
+				<div class="date">
+					{{ memo.date }}
 				</div>
-				<!-- 关键修改：传入当前 memo 元素 -->
-				<button v-tip="'评论'" class="comment-btn" @click="replyTalk($event)">
-					<Icon name="ph:chats-bold" />
-				</button>
 			</div>
 		</div>
-		<ZPagination v-model="page" sticky :total-pages="totalPages" />
+
+		<div class="memo-content">
+			<ContentRenderer :value="memo.body" />
+		</div>
+
+		<div class="memo-bottom">
+			<div class="tags">
+				<span v-for="(tag, idx) in memo.tags" :key="idx" class="tag">
+					<Icon name="ph:tag-bold" />
+					<span>{{ tag }}</span>
+				</span>
+				<UtilLink
+					v-if="memo.location" v-tip="`搜索: ${memo.location}`" class="location"
+					:to="`https://bing.com/maps?q=${encodeURIComponent(memo.location)}`"
+				>
+					<Icon name="ph:map-pin-bold" />
+					<span>{{ memo.location }}</span>
+				</UtilLink>
+			</div>
+			<!-- 关键修改：传入当前 memo 元素 -->
+			<button v-tip="'评论'" class="comment-btn" @click="replyTalk($event)">
+				<Icon name="ph:chats-bold" />
+			</button>
+		</div>
 	</div>
-	<PostComment />
-</UtilHydrateSafe>
+	<ZPagination v-model="page" sticky :total-pages="totalPages" />
+</div>
+<PostComment />
 </template>
 
 <style scoped>

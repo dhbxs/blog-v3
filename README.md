@@ -177,19 +177,30 @@ pnpm new
 pnpm dev
 ```
 
-### 构建生产环境
+### 本地预览生产构建
+
+```sh
+pnpm build
+pnpm preview
+```
+
+`pnpm preview` 用于预览 `pnpm build` 生成的 Nitro 服务端构建，不用于预览静态生成结果。
+
+### 生成静态站点
 
 ```sh
 pnpm generate
-pnpm preview
+pnpm preview:static
 ```
+
+静态文件生成在 `.output/public`，可部署到静态托管平台；`pnpm preview:static` 会在本地提供该目录。`pnpm preview` 仍用于预览 `pnpm build` 的 Nitro 服务端构建。
 
 ### 部署指南
 
 支持 Vercel、Netlify、Cloudflare Pages、EdgeOne Makers 等平台部署。建议采用静态（SSG）部署方式：
 
 - 构建命令: `pnpm generate`
-- 输出目录: `dist`
+- 输出目录: `.output/public`
 - 安装命令: `pnpm i`
 
 如果直接使用平台提供的“Nuxt”预设部署，则会变成 SSR 模式，此模式每次访问都会等待服务端重新渲染。请参阅 [Nuxt 文档](https://nuxt.com/docs/getting-started/deployment) 和 [Nuxt Content 文档](https://content.nuxt.com/docs/deploy/static) 的“部署”一节。

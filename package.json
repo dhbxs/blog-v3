@@ -18,6 +18,7 @@
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
+    "preview:static": "vite preview --outDir .output/public",
     "bump": "pnpx taze major -w --exclude typescript && pnpm clean --lockfile && pnpm install",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
