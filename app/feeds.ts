@@ -134,7 +134,6 @@ export default [
 				author: '神兔二象性',
 				desc: '一个爱好编程的煤矿工人',
 				link: 'https://www.tiaotiao.hk.cn/',
-				feed: 'https://blog.hcbu.cn/atom.xml',
 				icon: 'https://www.tiaotiao.hk.cn/decorations/cat.png',
 				avatar: 'https://www.tiaotiao.hk.cn/about.jpg',
 				archs: ['虚拟主机'],
